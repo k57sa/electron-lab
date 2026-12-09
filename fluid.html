@@ -331,7 +331,9 @@ $("feedback").dataset.answered="yes";
 function nextQuestion(){qIndex=(qIndex+1)%questions.length;$("feedback").dataset.answered="";renderQuestion()}
 updateIntro();updatePressure();updatePascal();updateArch();updateBernoulli();updateFlow();renderQuestion();
   
-</sc
+</script>
+
+<script>
 function changeArchObject(type){
   const objects={
     wood:{density:600,color:"linear-gradient(135deg,#d6a15c,#854d0e)",name:"الخشب"},
@@ -353,7 +355,7 @@ function changeArchObject(type){
 }
 function resetArch3D(){
   document.getElementById("object3d").style.bottom="90px";
- document.getElementById("arch3dResult").textContent =
+  document.getElementById("arch3dResult").textContent =
     "اختر جسمًا لمشاهدة سلوكه في الماء.";
 }
 </script>
