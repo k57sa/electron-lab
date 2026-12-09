@@ -2,112 +2,319 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FLUID LAB | مختبر الموائع التفاعلي</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Tahoma, Arial, sans-serif;
-      background: #071426;
-      color: #eaf7ff;
-    }
-    header {
-      padding: 35px 20px;
-      text-align: center;
-      background: linear-gradient(135deg,#073b65,#101b42);
-      border-bottom: 1px solid #176b91;
-    }
-    header h1 {
-      color: #55dcff;
-      font-size: 38px;
-      margin: 0 0 12px;
-    }
-    header p { color: #b9d9eb; }
-    main {
-      max-width: 1100px;
-      margin: 35px auto;
-      padding: 20px;
-    }
-    .intro {
-      text-align: center;
-      margin-bottom: 35px;
-    }
-    .labs {
-      display: grid;
-      grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
-      gap: 18px;
-    }
-    .lab {
-      background: #102943;
-      border: 1px solid #176b91;
-      border-radius: 16px;
-      padding: 24px;
-      transition: .25s;
-    }
-    .lab:hover {
-      transform: translateY(-5px);
-      border-color: #55dcff;
-    }
-    .lab h2 { color: #55dcff; }
-    .lab p { color: #c3d8e8; line-height: 1.8; }
-    .tag {
-      display: inline-block;
-      color: #071426;
-      background: #55dcff;
-      padding: 6px 12px;
-      border-radius: 20px;
-      font-size: 12px;
-    }
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #829eb5;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FLUID LAB | مختبر الموائع</title>
+<style>
+:root{--bg:#071426;--panel:#10243d;--blue:#38bdf8;--cyan:#67e8f9;--white:#eaf7ff;--muted:#9bb5ca;--green:#4ade80}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:radial-gradient(circle at top,#12345a,#071426 60%);color:var(--white);min-height:100vh}
+header{text-align:center;padding:35px 15px 25px;background:linear-gradient(135deg,#0b2948,#075985);border-bottom:1px solid #25658b}
+header h1{font-size:clamp(30px,5vw,48px);margin:0;color:#7dd3fc;letter-spacing:2px}
+header p{color:#d5efff;margin:12px 0 0}
+.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.stat{background:#061a2c;border:1px solid #25658b;border-radius:12px;padding:10px 18px}
+.stat b{color:#7dd3fc}
+main{max-width:1150px;margin:25px auto;padding:0 15px}
+.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin-bottom:20px}
+.tab{border:1px solid #245276;background:#10243d;color:#cceaff;padding:13px 7px;border-radius:12px;cursor:pointer;font-size:14px;font-weight:bold;transition:.2s}
+.tab:hover,.tab.active{background:#075985;border-color:#67e8f9;color:white;transform:translateY(-2px)}
+.panel{display:none;background:linear-gradient(145deg,#10243d,#0b1c30);border:1px solid #245276;border-radius:18px;padding:24px;box-shadow:0 15px 40px #0005}
+.panel.active{display:block;animation:appear .35s}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{color:#7dd3fc;margin-top:0}
+h3{color:#a5e8ff}
+.intro{color:#c3d9e9;line-height:1.9}
+.labgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.card{background:#071a2c;border:1px solid #1e496b;border-radius:14px;padding:18px}
+label{display:block;color:#cceaff;margin:15px 0 7px}
+input[type=range]{width:100%;accent-color:#38bdf8;cursor:pointer}
+select{width:100%;padding:10px;border-radius:8px;background:#10243d;color:white;border:1px solid #35739a}
+.output{background:#0b3553;border-radius:10px;padding:13px;margin-top:12px;color:#e0f7ff;line-height:1.8}
+.value{color:#67e8f9;font-weight:bold;font-size:19px}
+.formula{direction:ltr;text-align:center;font-size:22px;color:#7dd3fc;background:#061626;padding:15px;border-radius:10px;margin:12px 0}
+.visual{height:260px;position:relative;overflow:hidden;border-radius:12px;background:linear-gradient(#0b2945,#061525);border:1px solid #245276;display:flex;align-items:center;justify-content:center}
+.water{position:absolute;bottom:0;left:0;width:100%;height:55%;background:linear-gradient(#38bdf855,#0284c7aa);border-top:2px solid #7dd3fc;transition:height .3s}
+.tank{position:absolute;inset:15px 25%;border:3px solid #8eb8d2;border-top:0;border-radius:0 0 12px 12px;overflow:hidden}
+.object{position:absolute;z-index:2;width:65px;height:65px;border-radius:12px;background:linear-gradient(135deg,#fbbf24,#b45309);border:2px solid #fde68a;display:flex;align-items:center;justify-content:center;color:#261400;font-weight:bold;transition:all .4s}
+.piston{position:absolute;top:40px;width:90px;height:16px;background:#94a3b8;border:2px solid #e2e8f0;border-radius:4px;z-index:3;transition:.3s}
+.fluidline{height:12px;width:80%;background:#38bdf8;border-radius:50%;position:absolute;animation:flow 1s linear infinite}
+@keyframes flow{from{transform:translateX(-25px)}to{transform:translateX(25px)}}
+button.action{background:#0284c7;color:white;border:0;padding:11px 17px;border-radius:9px;cursor:pointer;font-weight:bold;margin-top:12px}
+button.action:hover{background:#0369a1}
+.quiz{margin-top:22px;border-top:1px solid #245276;padding-top:18px}
+.quiz button{margin:5px}
+.feedback{min-height:25px;color:#a7f3d0;margin-top:10px}
+footer{text-align:center;color:#7898b3;padding:30px 10px}
+@media(max-width:750px){.tabs{grid-template-columns:repeat(2,1fr)}.labgrid{grid-template-columns:1fr}.panel{padding:16px}}
+</style>
 </head>
 <body>
-  <header>
-    <h1>🌊 FLUID LAB</h1>
-    <p>مختبر الموائع التفاعلي | اكتشف الفيزياء بالتجربة</p>
-    <span class="tag">ADVANCED PHYSICS LAB</span>
-  </header>
+<header>
+<h1>FLUID LAB</h1>
+<p>مختبر الموائع التفاعلي | اكتشف الفيزياء بالتجربة</p>
+<div class="stats">
+<div class="stat">⭐ النقاط: <b id="points">0</b></div>
+<div class="stat">🏅 التجارب المكتملة: <b id="completed">0</b> / 6</div>
+</div>
+</header>
+<main>
+<nav class="tabs">
+<button class="tab active" data-tab="intro">1. عالم الموائع</button>
+<button class="tab" data-tab="pressure">2. ضغط الموائع</button>
+<button class="tab" data-tab="pascal">3. باسكال</button>
+<button class="tab" data-tab="archimedes">4. أرخميدس</button>
+<button class="tab" data-tab="bernoulli">5. برنولي</button>
+<button class="tab" data-tab="flow">6. تدفق الموائع</button>
+</nav>
 
-  <main>
-    <section class="intro">
-      <h2>مرحبًا بك في عالم الموائع</h2>
-      <p>استكشف خصائص السوائل والغازات من خلال تجارب ومحاكاة علمية.</p>
-    </section>
+<section class="panel active" id="intro">
+<h2>🔬 التجربة الأولى: عالم الموائع</h2>
+<p class="intro">المائع مادة قابلة للانسياب، وتشمل السوائل والغازات. في هذه التجربة استكشف العلاقة بين الكتلة والحجم والكثافة، وغيّر القيم ولاحظ النتيجة.</p>
+<div class="labgrid">
+<div class="card">
+<h3>مختبر الكثافة</h3>
+<label>الكتلة: <span id="massV" class="value">2</span> كجم</label>
+<input id="mass" type="range" min="1" max="20" value="2">
+<label>الحجم: <span id="volumeV" class="value">1</span> م³</label>
+<input id="volume" type="range" min="1" max="20" value="1">
+<div class="formula">ρ = m ÷ V</div>
+<div class="output">الكثافة = <span id="density" class="value">2</span> كجم/م³</div>
+</div>
+<div class="card">
+<h3>تصوّر المادة</h3>
+<div class="visual">
+<div id="densityFluid" class="water" style="height:35%"></div>
+<div class="object" style="top:35%;left:calc(50% - 32px)">مادة</div>
+</div>
+<div class="output" id="densityText">غيّر الكتلة والحجم لتلاحظ تغير الكثافة.</div>
+</div>
+</div>
+</section>
 
-    <section class="labs">
-      <article class="lab">
-        <h2>01 — مقدمة الموائع</h2>
-        <p>تعرف على الكثافة والكتلة والحجم وخصائص السوائل والغازات.</p>
-      </article>
-      <article class="lab">
-        <h2>02 — ضغط الموائع</h2>
-        <p>اكتشف علاقة الضغط بعمق السائل وكثافته.</p>
-      </article>
-      <article class="lab">
-        <h2>03 — مبدأ باسكال</h2>
-        <p>استكشف كيف تنتقل الزيادة في الضغط خلال المائع المحصور.</p>
-      </article>
-      <article class="lab">
-        <h2>04 — مبدأ أرخميدس</h2>
-        <p>جرّب الطفو والغوص وقوة دفع المائع.</p>
-      </article>
-      <article class="lab">
-        <h2>05 — مبدأ برنولي</h2>
-        <p>شاهد العلاقة بين سرعة تدفق المائع وضغطه.</p>
-      </article>
-      <article class="lab">
-        <h2>06 — تدفق الموائع</h2>
-        <p>تعرف على اللزوجة والتدفق المنتظم والمضطرب.</p>
-      </article>
-    </section>
-  </main>
+<section class="panel" id="pressure">
+<h2>💧 التجربة الثانية: ضغط الموائع</h2>
+<p class="intro">يزداد ضغط السائل كلما ازداد العمق، ويعتمد أيضًا على كثافة السائل وتسارع الجاذبية الأرضية.</p>
+<div class="labgrid">
+<div class="card">
+<h3>تحكم في الخزان</h3>
+<label>العمق: <span id="depthV" class="value">2</span> متر</label>
+<input id="depth" type="range" min="1" max="10" value="2">
+<label>كثافة السائل: <span id="rhoV" class="value">1000</span> كجم/م³</label>
+<input id="rho" type="range" min="500" max="1500" step="50" value="1000">
+<div class="formula">P = ρ × g × h</div>
+<div class="output">ضغط السائل = <span id="pressureValue" class="value">19600</span> باسكال</div>
+</div>
+<div class="card">
+<h3>محاكاة عمق الماء</h3>
+<div class="visual">
+<div class="tank"><div class="water" id="tankWater" style="height:80%"></div>
+<div id="depthMarker" style="position:absolute;z-index:4;right:8px;top:60%;color:white">●</div></div>
+</div>
+<div class="output" id="pressureText">كلما زاد العمق زاد الضغط.</div>
+</div>
+</div>
+</section>
 
-  <footer>FLUID LAB © 2026 | Interactive Science Experience</footer>
+<section class="panel" id="pascal">
+<h2>⚙️ التجربة الثالثة: مبدأ باسكال</h2>
+<p class="intro">ينص مبدأ باسكال على أن الضغط المؤثر في سائل محصور ينتقل بالتساوي إلى جميع أجزاء السائل وجدران الوعاء.</p>
+<div class="labgrid">
+<div class="card">
+<h3>المكبس الهيدروليكي</h3>
+<label>القوة المؤثرة F₁: <span id="forceV" class="value">100</span> نيوتن</label>
+<input id="force" type="range" min="10" max="500" value="100" step="10">
+<label>مساحة المكبس الصغير A₁: <span id="area1V" class="value">2</span> سم²</label>
+<input id="area1" type="range" min="1" max="10" value="2">
+<label>مساحة المكبس الكبير A₂: <span id="area2V" class="value">10</span> سم²</label>
+<input id="area2" type="range" min="2" max="30" value="10">
+<div class="formula">F₁/A₁ = F₂/A₂</div>
+<div class="output">القوة الناتجة F₂ = <span id="forceOut" class="value">500</span> نيوتن</div>
+</div>
+<div class="card">
+<h3>شكل المكبسين</h3>
+<div class="visual">
+<div style="position:absolute;bottom:35px;left:15%;width:70%;height:12px;background:#38bdf8"></div>
+<div class="piston" id="pistonSmall" style="left:20%;top:105px;width:35px"></div>
+<div class="piston" id="pistonLarge" style="right:20%;top:65px;width:100px"></div>
+<div style="position:absolute;bottom:47px;left:18%;color:#7dd3fc">مكبس صغير</div>
+<div style="position:absolute;bottom:47px;right:18%;color:#7dd3fc">مكبس كبير</div>
+</div>
+<div class="output" id="pascalText">يمكن لقوة صغيرة رفع حمل أكبر عند زيادة مساحة المكبس الثاني.</div>
+</div>
+</div>
+</section>
+
+<section class="panel" id="archimedes">
+<h2>🛟 التجربة الرابعة: مبدأ أرخميدس</h2>
+<p class="intro">يتعرض الجسم المغمور كليًا أو جزئيًا في مائع لقوة دفع إلى أعلى تساوي وزن المائع الذي يزيحه الجسم.</p>
+<div class="labgrid">
+<div class="card">
+<h3>خصائص الجسم والسائل</h3>
+<label>كثافة الجسم: <span id="bodyRhoV" class="value">800</span> كجم/م³</label>
+<input id="bodyRho" type="range" min="200" max="1500" step="50" value="800">
+<label>كثافة السائل: <span id="liquidRhoV" class="value">1000</span> كجم/م³</label>
+<input id="liquidRho" type="range" min="500" max="1500" step="50" value="1000">
+<label>حجم الجسم: <span id="bodyVolV" class="value">0.01</span> م³</label>
+<input id="bodyVol" type="range" min="1" max="20" value="10">
+<div class="formula">Fᵦ = ρ السائل × g × V المزاح</div>
+<div class="output">قوة الطفو عند الغمر الكامل ≈ <span id="buoyancy" class="value">98</span> نيوتن</div>
+</div>
+<div class="card">
+<h3>حوض الطفو</h3>
+<div class="visual">
+<div class="water" style="height:58%"></div>
+<div class="object" id="floatingObject" style="left:calc(50% - 32px);top:35%">جسم</div>
+</div>
+<div class="output" id="floatText">الجسم أقل كثافة من السائل، لذلك يطفو.</div>
+</div>
+</div>
+</section>
+
+<section class="panel" id="bernoulli">
+<h2>🌪️ التجربة الخامسة: مبدأ برنولي</h2>
+<p class="intro">في تدفق مائع مثالي، يؤدي ارتفاع سرعة المائع إلى انخفاض ضغطه، عند المقارنة على الارتفاع نفسه.</p>
+<div class="labgrid">
+<div class="card">
+<h3>تحكم في الأنبوب</h3>
+<label>سرعة المائع: <span id="speedV" class="value">2</span> م/ث</label>
+<input id="speed" type="range" min="1" max="20" value="2">
+<label>كثافة المائع: <span id="berRhoV" class="value">1000</span> كجم/م³</label>
+<input id="berRho" type="range" min="500" max="1500" step="50" value="1000">
+<div class="formula">P + ½ρv² = ثابت</div>
+<div class="output">مقدار الحد الحركي ½ρv² = <span id="dynamicPressure" class="value">2000</span> باسكال</div>
+</div>
+<div class="card">
+<h3>أنبوب متغير المقطع</h3>
+<div class="visual">
+<div style="position:absolute;left:0;right:0;top:80px;height:35px;background:#075985;border:2px solid #67e8f9;border-radius:8px"></div>
+<div style="position:absolute;left:0;right:0;top:145px;height:35px;background:#075985;border:2px solid #67e8f9;border-radius:8px"></div>
+<div class="fluidline" id="flowLine" style="top:125px"></div>
+<div style="position:absolute;top:30px;color:#7dd3fc">مقطع واسع ← مقطع ضيق</div>
+</div>
+<div class="output" id="bernoulliText">زيادة السرعة تؤدي إلى زيادة الحد الحركي وانخفاض الضغط الساكن إذا بقي مجموع الطاقة ثابتًا.</div>
+</div>
+</div>
+</section>
+
+<section class="panel" id="flow">
+<h2>🌊 التجربة السادسة: تدفق الموائع</h2>
+<p class="intro">تصف دراسة تدفق الموائع حركة السوائل والغازات. تؤثر اللزوجة وسرعة التدفق في طبيعة الحركة، وقد يكون التدفق منتظمًا أو مضطربًا.</p>
+<div class="labgrid">
+<div class="card">
+<h3>تحكم في التدفق</h3>
+<label>سرعة التدفق: <span id="flowSpeedV" class="value">2</span> م/ث</label>
+<input id="flowSpeed" type="range" min="1" max="20" value="2">
+<label>اللزوجة: <span id="viscosityV" class="value">5</span></label>
+<input id="viscosity" type="range" min="1" max="10" value="5">
+<div class="output">مؤشر السرعة مقارنة باللزوجة: <span id="flowIndex" class="value">0.4</span></div>
+<div class="output" id="flowType">تدفق هادئ ومنتظم نسبيًا.</div>
+</div>
+<div class="card">
+<h3>مشاهدة حركة المائع</h3>
+<div class="visual" id="flowVisual">
+<div class="fluidline" style="top:75px"></div>
+<div class="fluidline" style="top:125px;animation-delay:-.4s"></div>
+<div class="fluidline" style="top:175px;animation-delay:-.8s"></div>
+</div>
+<div class="output">راقب الخطوط المتحركة عند تغيير السرعة واللزوجة.</div>
+</div>
+</div>
+</section>
+
+<div class="quiz card">
+<h3>🧠 تحدي المختبر</h3>
+<p id="question">ما العامل الذي يؤدي إلى زيادة ضغط السائل؟</p>
+<div id="answers">
+<button class="action" onclick="answer(0)">تقليل العمق</button>
+<button class="action" onclick="answer(1)">زيادة العمق</button>
+<button class="action" onclick="answer(2)">تقليل الكثافة</button>
+</div>
+<div class="feedback" id="feedback"></div>
+<button class="action" onclick="nextQuestion()">السؤال التالي</button>
+</div>
+</main>
+<footer>FLUID LAB © 2026 | تعلّم، جرّب، اكتشف</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+let points=0,completed=new Set(),qIndex=0;
+const questions=[
+{q:"ما العامل الذي يؤدي إلى زيادة ضغط السائل؟",a:["تقليل العمق","زيادة العمق","تقليل الكثافة"],c:1,why:"الضغط يزداد بزيادة العمق."},
+{q:"أي مبدأ يفسر عمل المكبس الهيدروليكي؟",a:["برنولي","أرخميدس","باسكال"],c:2,why:"مبدأ باسكال يفسر انتقال الضغط في السائل المحصور."},
+{q:"متى يطفو الجسم في السائل؟",a:["إذا كانت كثافته أقل من كثافة السائل","إذا كانت كثافته أكبر","إذا لم يكن له حجم"],c:0,why:"الجسم الأقل كثافة من السائل يطفو عادةً."},
+{q:"ماذا يحدث للضغط الساكن عند زيادة سرعة المائع وفق برنولي؟",a:["يزداد دائمًا","ينخفض","لا يتغير"],c:1,why:"عند ثبات الشروط الأخرى، زيادة السرعة تقابلها قلة الضغط الساكن."},
+{q:"ما وحدة قياس الضغط؟",a:["نيوتن","باسكال","متر"],c:1,why:"وحدة الضغط في النظام الدولي هي الباسكال."},
+{q:"أي مما يلي يُعد مائعًا؟",a:["الماء والهواء","الحديد فقط","الخشب فقط"],c:0,why:"السوائل والغازات كلاهما من الموائع."}
+];
+function done(id){if(!completed.has(id)){completed.add(id);$("completed").textContent=completed.size;points+=20;$("points").textContent=points}}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{
+document.querySelectorAll(".tab,.panel").forEach(x=>x.classList.remove("active"));
+b.classList.add("active");$(b.dataset.tab).classList.add("active");
+}));
+function updateIntro(){
+let m=+$("mass").value,v=+$("volume").value,d=m/v;
+$("massV").textContent=m;$("volumeV").textContent=v;$("density").textContent=d.toFixed(2);
+$("densityText").textContent=d>1?"الكثافة مرتفعة نسبيًا مقارنة بالقيم الأقل.":"الكثافة منخفضة نسبيًا مقارنة بالقيم الأعلى.";
+$("densityFluid").style.height=(20+d*4)+"%";done("intro");
+}
+function updatePressure(){
+let h=+$("depth").value,r=+$("rho").value,p=r*9.8*h;
+$("depthV").textContent=h;$("rhoV").textContent=r;$("pressureValue").textContent=p.toLocaleString("en-US");
+$("depthMarker").style.top=(15+h*7)+"%";$("pressureText").textContent="عند هذا العمق يبلغ ضغط السائل "+p.toLocaleString("en-US")+" باسكال.";
+done("pressure");
+}
+function updatePascal(){
+let f=+$("force").value,a=+$("area1").value,b=+$("area2").value;
+$("forceV").textContent=f;$("area1V").textContent=a;$("area2V").textContent=b;
+$("forceOut").textContent=(f*b/a).toFixed(1);
+$("pistonLarge").style.width=(45+b*5)+"px";
+$("pascalText").textContent=b>a?"المكبس الكبير ينتج قوة أكبر من القوة المؤثرة.":"مساحة المكبس الكبير ليست أكبر من الصغير؛ لذلك لا يحدث تضخيم للقوة.";
+done("pascal");
+}
+function updateArch(){
+let rb=+$("bodyRho").value,rl=+$("liquidRho").value,v=+$("bodyVol").value/1000;
+$("bodyRhoV").textContent=rb;$("liquidRhoV").textContent=rl;$("bodyVolV").textContent=v.toFixed(3);
+$("buoyancy").textContent=(rl*9.8*v).toFixed(2);
+if(rb<rl){$("floatingObject").style.top="32%";$("floatText").textContent="الجسم أقل كثافة من السائل، لذلك يطفو جزئيًا."}
+else if(rb>rl){$("floatingObject").style.top="72%";$("floatText").textContent="الجسم أكبر كثافة من السائل، لذلك يغوص."}
+else{$("floatingObject").style.top="52%";$("floatText").textContent="كثافة الجسم تساوي كثافة السائل؛ يكون متزنًا داخل السائل."}
+done("archimedes");
+}
+function updateBernoulli(){
+let v=+$("speed").value,r=+$("berRho").value,q=.5*r*v*v;
+$("speedV").textContent=v;$("berRhoV").textContent=r;$("dynamicPressure").textContent=q.toLocaleString("en-US");
+$("flowLine").style.animationDuration=Math.max(.15,2.2-v*.09)+"s";
+$("bernoulliText").textContent="عند السرعة "+v+" م/ث، يساوي الحد الحركي "+q.toLocaleString("en-US")+" باسكال. زيادة السرعة تعني انخفاض الضغط الساكن عند ثبات مجموع الطاقة.";
+done("bernoulli");
+}
+function updateFlow(){
+let s=+$("flowSpeed").value,v=+$("viscosity").value,index=s/v;
+$("flowSpeedV").textContent=s;$("viscosityV").textContent=v;$("flowIndex").textContent=index.toFixed(2);
+let turbulent=index>2;
+$("flowType").textContent=turbulent?"تدفق أكثر اضطرابًا وفق هذا النموذج التوضيحي.":"تدفق هادئ ومنتظم نسبيًا وفق هذا النموذج التوضيحي.";
+$("flowVisual").querySelectorAll(".fluidline").forEach((line,i)=>{line.style.animationDuration=Math.max(.12,2.4-s*.1)+"s";line.style.transform=turbulent?"translateY("+((i%2?15:-15))+"px)":""});
+done("flow");
+}
+["mass","volume"].forEach(id=>$(id).addEventListener("input",updateIntro));
+["depth","rho"].forEach(id=>$(id).addEventListener("input",updatePressure));
+["force","area1","area2"].forEach(id=>$(id).addEventListener("input",updatePascal));
+["bodyRho","liquidRho","bodyVol"].forEach(id=>$(id).addEventListener("input",updateArch));
+["speed","berRho"].forEach(id=>$(id).addEventListener("input",updateBernoulli));
+["flowSpeed","viscosity"].forEach(id=>$(id).addEventListener("input",updateFlow));
+function renderQuestion(){
+let q=questions[qIndex];$("question").textContent=q.q;
+$("answers").innerHTML=q.a.map((a,i)=>`<button class="action" onclick="answer(${i})">${a}</button>`).join("");
+$("feedback").textContent="";
+}
+function answer(i){
+let q=questions[qIndex];if($("feedback").dataset.answered==="yes")return;
+if(i===q.c){points+=10;$("points").textContent=points;$("feedback").textContent="إجابة صحيحة! +10 نقاط. "+q.why;$("feedback").style.color="#86efac"}
+else{$("feedback").textContent="ليست الإجابة الصحيحة. "+q.why;$("feedback").style.color="#fca5a5"}
+$("feedback").dataset.answered="yes";
+}
+function nextQuestion(){qIndex=(qIndex+1)%questions.length;$("feedback").dataset.answered="";renderQuestion()}
+updateIntro();updatePressure();updatePascal();updateArch();updateBernoulli();updateFlow();renderQuestion();
+</script>
 </body>
 </html>
