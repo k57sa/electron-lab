@@ -162,10 +162,25 @@ footer{text-align:center;color:#7898b3;padding:30px 10px}
 </div>
 <div class="card">
 <h3>حوض الطفو</h3>
-<div class="visual">
-<div class="water" style="height:58%"></div>
-<div class="object" id="floatingObject" style="left:calc(50% - 32px);top:35%">جسم</div>
+
+<div class="visual" id="arch3d" style="height:340px;perspective:900px;background:linear-gradient(#0b2945,#061525)">
+  <div id="tank3d" style="position:absolute;width:230px;height:210px;bottom:25px;transform:rotateX(12deg) rotateY(-15deg);transform-style:preserve-3d">
+    <div style="position:absolute;inset:0;background:#38bdf822;border:3px solid #7dd3fc;border-top:0;transform:translateZ(80px)"></div>
+    <div style="position:absolute;inset:0;background:#38bdf833;border:3px solid #7dd3fc;border-top:0;transform:translateZ(-80px)"></div>
+    <div style="position:absolute;left:0;right:0;bottom:0;height:100%;background:#0ea5e966;border:2px solid #7dd3fc;transform:rotateY(90deg) translateZ(80px);transform-origin:left"></div>
+    <div id="water3d" style="position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(#38bdf899,#0284c7aa);border-top:3px solid #a5f3fc;transform:translateZ(82px);transition:.4s"></div>
+    <div id="object3d" style="position:absolute;width:65px;height:65px;left:82px;bottom:90px;background:linear-gradient(135deg,#fbbf24,#92400e);border:3px solid #fde68a;border-radius:9px;transform:translateZ(105px);transition:bottom .7s,background .4s;box-shadow:0 8px 15px #0008"></div>
+  </div>
+  <div style="position:absolute;top:15px;color:#a5e8ff;font-weight:bold">مختبر الطفو ثلاثي الأبعاد</div>
 </div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+<button class="action" onclick="changeArchObject('wood')">🪵 خشب</button>
+<button class="action" onclick="changeArchObject('metal')">🔩 معدن</button>
+<button class="action" onclick="changeArchObject('plastic')">🧊 بلاستيك</button>
+<button class="action" onclick="resetArch3D()">↻ إعادة التجربة</button>
+</div>
+<div class="output" id="arch3dResult">اختر جسمًا لمشاهدة سلوكه في الماء.</div>
+
 <div class="output" id="floatText">الجسم أقل كثافة من السائل، لذلك يطفو.</div>
 </div>
 </div>
@@ -315,6 +330,32 @@ $("feedback").dataset.answered="yes";
 }
 function nextQuestion(){qIndex=(qIndex+1)%questions.length;$("feedback").dataset.answered="";renderQuestion()}
 updateIntro();updatePressure();updatePascal();updateArch();updateBernoulli();updateFlow();renderQuestion();
+  
+</sc
+function changeArchObject(type){
+  const objects={
+    wood:{density:600,color:"linear-gradient(135deg,#d6a15c,#854d0e)",name:"الخشب"},
+    metal:{density:7800,color:"linear-gradient(135deg,#cbd5e1,#475569)",name:"المعدن"},
+    plastic:{density:900,color:"linear-gradient(135deg,#a5f3fc,#0284c7)",name:"البلاستيك"}
+  };
+  const o=objects[type];
+  const obj=document.getElementById("object3d");
+  obj.style.background=o.color;
+  if(o.density<1000){
+    obj.style.bottom="145px";
+    document.getElementById("arch3dResult").textContent=
+      o.name+" يطفو لأن كثافته أقل من كثافة الماء.";
+  }else{
+    obj.style.bottom="30px";
+    document.getElementById("arch3dResult").textContent=
+      o.name+" يغوص لأن كثافته أكبر من كثافة الماء.";
+  }
+}
+function resetArch3D(){
+  document.getElementById("object3d").style.bottom="90px";
+ document.getElementById("arch3dResult").textContent =
+    "اختر جسمًا لمشاهدة سلوكه في الماء.";
+}
 </script>
 </body>
 </html>
